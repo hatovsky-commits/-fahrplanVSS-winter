@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10263b">
+  <meta name="theme-color" content="#081710">
   <meta name="description" content="Nächste Vienna Sightseeing Bus-Abfahrt nach Haltestellennummer und Linie finden.">
   <title>Next Bus · Vienna Sightseeing Winter Duty Edition</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -309,6 +309,97 @@ button.primary,.btn-primary{background:linear-gradient(135deg,#9c2635,#176344)!i
 .status-dot{background:#45c78a!important;box-shadow:0 0 0 4px rgba(69,199,138,.12),0 0 12px rgba(69,199,138,.65)!important}
 body:before{opacity:.62}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
+
+
+/* Christmas refresh — visual-only layer; timetable and app logic remain unchanged */
+:root{
+  color-scheme:dark;
+  --bg:#081710;--panel:#10251b;--panel2:#173426;--line:#315440;
+  --text:#fff8e9;--sub:#d0d9c9;--muted:#9eaf9e;
+  --yellow:#f2cc78;--blue:#8fc9d1;--red:#e46d72;--green:#73d39a;
+  --r:22px;
+}
+body{
+  background:
+    radial-gradient(ellipse 95% 380px at 50% -90px,rgba(170,38,53,.28),transparent 72%),
+    radial-gradient(ellipse 80% 420px at 100% 30%,rgba(27,103,66,.20),transparent 75%),
+    linear-gradient(180deg,#0b1c13 0%,#07130d 65%,#0b1b12 100%);
+}
+body:before{
+  content:"✦  ·  ❄  ·  ✧  ·  ❄  ·  ✦";
+  position:fixed;z-index:0;pointer-events:none;top:78px;left:0;right:0;
+  text-align:center;color:rgba(255,244,214,.12);font-size:clamp(18px,4vw,30px);
+  letter-spacing:clamp(12px,4vw,34px);white-space:nowrap;
+  animation:festive-drift 24s linear infinite;
+}
+@keyframes festive-drift{0%{transform:translateY(-8px)}50%{transform:translateY(12px)}100%{transform:translateY(-8px)}}
+.appbar{
+  background:rgba(7,22,14,.88);border-bottom:1px solid rgba(220,185,111,.35);
+  box-shadow:0 5px 24px rgba(0,0,0,.24);
+}
+.appbar:after{
+  content:"";display:block;height:3px;
+  background:linear-gradient(90deg,#9f2637 0 25%,#d7b66b 25% 50%,#17633f 50% 75%,#9f2637 75%);
+  opacity:.9;
+}
+.logo{
+  border-radius:50%;width:40px;height:40px;
+  background:radial-gradient(circle at 35% 25%,#fff4cf,#e8c77d 58%,#b77a37);
+  color:#17442d;border:1px solid rgba(255,244,210,.7);
+  box-shadow:0 0 0 4px rgba(217,181,105,.10),0 5px 18px rgba(0,0,0,.3);
+}
+.brand em{color:#e8c77d}
+.app-version{color:#e8c77d}
+.wrap{position:relative;z-index:1}
+.card{
+  background:linear-gradient(145deg,rgba(20,49,34,.97),rgba(10,31,20,.98));
+  border-color:rgba(204,177,117,.28);
+  box-shadow:0 16px 38px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035);
+}
+.search-card{position:relative;overflow:hidden}
+.search-card:before{
+  content:"";position:absolute;right:16px;top:12px;width:62px;height:62px;
+  border:1px solid rgba(224,195,131,.18);border-radius:50%;
+  box-shadow:0 0 0 8px rgba(224,195,131,.035),0 0 0 16px rgba(224,195,131,.025);
+  pointer-events:none;
+}
+.form-label,.suggest-label{color:#d8c99e}
+input[type=number]{
+  background:#07150e;border-color:#42634b;color:#fff9e9;
+}
+input[type=number]:focus{border-color:#e4c477;box-shadow:0 0 0 4px rgba(228,196,119,.15)}
+.clear,.timeline-nav,.reset{
+  background:linear-gradient(145deg,#244b35,#183524);
+  border-color:#527453;color:#fff7e5;
+}
+.chip{
+  background:linear-gradient(145deg,#1d4932,#153524);
+  border-color:#527453;color:#fff6df;
+}
+.chip:active{background:#2c6544}
+.line-btn{background:#0b2116;border-color:#365b42;color:#fff7e9}
+.line-btn[aria-pressed=true]{box-shadow:0 0 0 3px color-mix(in srgb,var(--c),transparent 82%),0 8px 20px rgba(0,0,0,.18)}
+.result{
+  background:radial-gradient(ellipse 90% 220px at 0 0,rgba(224,190,115,.13),transparent 70%),linear-gradient(150deg,#173b29,#0d2418);
+  border-color:rgba(225,193,126,.45);
+}
+.result:before{height:5px;background:linear-gradient(90deg,#a52b3c,#e6c77e,#237248)}
+.route-pill{background:rgba(231,199,126,.12)}
+.stn-label{background:#1b5038;border-color:#43865e;color:#dcffe8}
+.departure-caption,.next-label{color:#d7c99f}
+.big-time{color:#fff3d4;text-shadow:0 4px 24px rgba(225,190,111,.12)}
+.cd-live{color:#e8c77d}
+.bar{background:#07170e}
+.bar i{background:linear-gradient(90deg,#a52b3c,#e8c77d,#25804d)}
+.next-block{border-color:rgba(222,198,147,.2)}
+.timeline-nav.timeline-now{background:#e8c77d;border-color:#e8c77d;color:#173522}
+.message{background:rgba(224,190,115,.10);border-color:rgba(224,190,115,.3);color:#fff1d2}
+.link-button{color:#e8c77d}
+.test-panel,.full-times,.map-card,.info-card{background:linear-gradient(145deg,#143625,#0d2418);border-color:rgba(204,177,117,.28)}
+button.primary,.btn-primary{background:linear-gradient(135deg,#9f293b,#17633f)!important;border-color:#dfc17b!important}
+.status-dot{background:#73d39a!important;box-shadow:0 0 0 4px rgba(115,211,154,.12),0 0 12px rgba(115,211,154,.65)!important}
+@media(max-width:420px){.appbar-in{padding-left:12px;padding-right:12px}.wrap{padding-left:12px;padding-right:12px}.brand b{font-size:.78rem!important}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
 
 </style>
 </head>
