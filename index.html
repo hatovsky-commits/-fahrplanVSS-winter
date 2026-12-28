@@ -388,6 +388,30 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline-color:#f2
 @media(prefers-reduced-motion:reduce){.appbar:after{animation:none!important}}
 @media(max-width:380px){.appbar-in{padding-inline:10px}.wrap{padding-top:14px}}
 
+
+/* Compact, lighter Christmas header */
+.appbar{
+  background:rgba(255,250,238,.97)!important;
+  border-bottom:1px solid #e6dcc5!important;
+  box-shadow:0 2px 10px rgba(20,35,25,.10)!important;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.appbar:after{display:none!important;content:none!important;height:0!important}
+.appbar-in{min-height:48px!important;padding:6px 14px!important;gap:8px!important}
+.brand{gap:8px!important}
+.logo{
+  width:30px!important;height:30px!important;border-radius:9px!important;
+  background:#e8f0e5!important;border:1px solid #cbdcc9!important;
+  box-shadow:none!important;font-size:18px!important;filter:none!important;
+}
+.brand b{color:#173b2a!important;font-size:.82rem!important;letter-spacing:.015em!important}
+.brand em{color:#a52d3a!important}
+.app-version{color:#55715c!important;font-size:.58rem!important;font-weight:700!important}
+.brand small{color:#647568!important;font-size:.60rem!important;margin-top:2px!important}
+.clock{color:#68776c!important}
+.clock b{color:#173b2a!important;text-shadow:none!important}
+@media(max-width:380px){.appbar-in{padding:5px 10px!important;min-height:44px!important}.brand-title{gap:5px!important}.app-version{font-size:.54rem!important}}
+
 </style>
 </head>
 <body>
