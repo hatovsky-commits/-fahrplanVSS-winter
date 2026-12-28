@@ -683,7 +683,15 @@ function renderInput(){
   renderResult();
 }
 function setMessage(s){$('message').textContent=s;$('message').classList.remove('hidden')}
-function choose(n){$('stopNo').value=n;selectedLine=null;renderInput();$('stopNo').blur();if(STOPS[String(n)]&&Object.keys(STOPS[String(n)]).length===1)setTimeout(()=>$('result').scrollIntoView({behavior:'smooth',block:'start'}),60)}
+function choose(n){
+  $('stopNo').value=n;selectedLine=null;renderInput();$('stopNo').blur();
+  const availableLines=STOPS[String(n)]?Object.keys(STOPS[String(n)]):[];
+  if(availableLines.length>1){
+    setTimeout(()=>$('lineArea').scrollIntoView({behavior:'smooth',block:'center'}),80);
+  }else if(availableLines.length===1){
+    setTimeout(()=>$('result').scrollIntoView({behavior:'smooth',block:'start'}),60);
+  }
+}
 function renderResult(){
   if(!number||!selectedLine||!STOPS[number]?.[selectedLine])return;
   const now=context(),stop=resolveStop(STOPS[number][selectedLine],now), meta=LINE_INFO[selectedLine];
