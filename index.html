@@ -310,11 +310,89 @@ button.primary,.btn-primary{background:linear-gradient(135deg,#9c2635,#176344)!i
 body:before{opacity:.62}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
 
+
+
+/* Christmas Eve polish: festive visual layer only; app behaviour is unchanged. */
+:root{
+  --bg:#061713;--panel:#102820;--panel2:#18382d;--line:#3a5b49;
+  --text:#fff8e9;--sub:#e0d2b7;--muted:#b6b49f;
+  --yellow:#f2d17a;--blue:#55c7e9;--red:#ed6268;--green:#57c58a;
+  --r:22px;
+}
+body{
+  background:
+    radial-gradient(ellipse 75% 34% at 50% -8%,rgba(196,45,57,.24),transparent 72%),
+    radial-gradient(ellipse 65% 42% at 100% 20%,rgba(36,126,77,.23),transparent 72%),
+    radial-gradient(ellipse 55% 36% at 0% 60%,rgba(202,157,63,.09),transparent 72%),
+    linear-gradient(155deg,#061713 0%,#0b211a 48%,#101c1b 100%)!important;
+}
+.appbar{
+  background:linear-gradient(100deg,rgba(8,38,28,.96),rgba(72,20,29,.94) 52%,rgba(8,38,28,.96))!important;
+  border-bottom:1px solid rgba(242,209,122,.55)!important;
+  box-shadow:0 7px 28px rgba(0,0,0,.32),0 1px rgba(255,255,255,.06) inset;
+}
+.appbar:after{
+  content:"✦  ✧  ✦  ✧  ✦  ✧  ✦  ✧  ✦";
+  display:block;text-align:center;height:13px;overflow:hidden;
+  color:#f2d17a;font-size:10px;letter-spacing:clamp(7px,3vw,18px);line-height:11px;
+  opacity:.88;pointer-events:none;
+}
+.appbar-in{min-height:60px}
+.logo{
+  background:linear-gradient(145deg,#fff0b5 0%,#e9bd57 48%,#b52f3b 100%)!important;
+  border:1px solid rgba(255,245,205,.85);border-radius:13px!important;
+  box-shadow:0 0 0 3px rgba(242,209,122,.10),0 5px 18px rgba(0,0,0,.35),0 0 20px rgba(242,209,122,.2)!important;
+  font-size:21px!important;
+}
+.brand b{color:#fff7e8!important;letter-spacing:.045em!important}
+.brand em{color:#f2d17a!important}
+.app-version{color:#f5d98e!important}
+.brand small{color:#e2d5bd!important}
+.clock b{color:#fff1cf!important;text-shadow:0 0 14px rgba(242,209,122,.18)}
+.wrap{padding-top:20px}
+.card,.panel,.result-card,.line-card,.search-card,.result{
+  border-color:rgba(222,190,112,.25)!important;
+  box-shadow:0 15px 38px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)!important;
+}
+.search-card{
+  background:linear-gradient(145deg,rgba(18,54,39,.97),rgba(17,35,29,.98))!important;
+  border:1px solid rgba(242,209,122,.36)!important;
+  position:relative;overflow:hidden;
+}
+.search-card:before{
+  content:"🎁";position:absolute;right:13px;top:10px;font-size:22px;opacity:.42;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));pointer-events:none;
+}
+input[type=number]{background:#071b15!important;border-color:#52705b!important}
+input[type=number]:focus{border-color:#f2d17a!important;box-shadow:0 0 0 4px rgba(242,209,122,.15)!important}
+.chip{background:linear-gradient(145deg,#173b2b,#142b24)!important;border-color:#55715a!important;color:#fff4dc!important}
+.chip:active{background:#24543b!important}
+.line-btn{background:linear-gradient(145deg,#10291f,#14251f)!important;border-color:#46634e!important}
+.line-btn[aria-pressed=true]{box-shadow:0 0 0 3px rgba(242,209,122,.13),0 8px 20px rgba(0,0,0,.2)!important}
+.result{
+  background:radial-gradient(ellipse 90% 220px at 0 0,color-mix(in srgb,var(--active),transparent 87%),transparent 70%),linear-gradient(155deg,#17382b,#10241e 72%,#172321)!important;
+  border-color:rgba(242,209,122,.4)!important;
+}
+.result:before{height:5px;background:linear-gradient(90deg,#b92e3b 0%,#f2d17a 48%,#28794d 100%)!important}
+.route-pill{box-shadow:0 2px 10px rgba(0,0,0,.14)}
+.timeline-nav{background:#1b3a2b!important;border-color:#5d7659!important}
+.timeline-now{background:linear-gradient(135deg,#f6df9d,#d7ad50)!important;color:#251b0c!important;border-color:#f6df9d!important}
+.trip-card{background:linear-gradient(160deg,#1b3a2c,#14271f)!important;border-color:#4b6b50!important}
+.trip-card.is-next{border-color:#f2d17a!important;box-shadow:0 0 0 2px rgba(242,209,122,.13),0 8px 18px rgba(0,0,0,.2)!important}
+button.primary,.btn-primary,.link-button{border-color:#d8b45b!important}
+button.primary,.btn-primary{background:linear-gradient(135deg,#a72d3b,#176342)!important;box-shadow:0 5px 16px rgba(0,0,0,.22)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline-color:#f2d17a!important}
+.footer{border-top-color:rgba(242,209,122,.28)!important}
+.footer-version{color:#f2d17a!important}
+/* Keep the festive effects calm and accessible. */
+@media(prefers-reduced-motion:reduce){.appbar:after{animation:none!important}}
+@media(max-width:380px){.appbar-in{padding-inline:10px}.wrap{padding-top:14px}}
+
 </style>
 </head>
 <body>
 <header class="appbar"><div class="appbar-in">
-  <div class="brand"><span class="logo" aria-hidden="true">❄</span><div class="brand-copy"><div class="brand-title"><b>Vienna <em>Next Bus</em></b><span class="app-version">Christmas Winter Edition · by VassiliX</span></div><small id="validity">Fahrplan …</small></div></div>
+  <div class="brand"><span class="logo" aria-hidden="true">🎄</span><div class="brand-copy"><div class="brand-title"><b>Vienna <em>Next Bus</em></b><span class="app-version">Christmas Winter Edition · by VassiliX</span></div><small id="validity">Fahrplan …</small></div></div>
   <div class="app-meta"><div class="clock" id="liveClock"><span class="status-dot"></span><b>--:--:--</b></div></div>
 </div></header>
 <main class="wrap">
